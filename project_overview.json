@@ -1,0 +1,125 @@
+{
+  "Project": "Online Nursery Store - E-Commerce Website",
+  "Technology_Stack": {
+    "Frontend": {
+      "Framework": "React.js",
+      "State_Management": "Context API",
+      "Styling": "CSS3 / Tailwind CSS",
+      "Key_Libraries": [
+        "react-router-dom (routing)",
+        "axios (HTTP requests)",
+        "react-icons (icons)"
+      ]
+    },
+    "Backend": {
+      "Runtime": "Node.js",
+      "Framework": "Express.js",
+      "Authentication": "JWT (JSON Web Tokens)",
+      "Password_Hashing": "bcryptjs",
+      "Key_Middleware": [
+        "cors",
+        "express.json()"
+      ]
+    },
+    "Database": {
+      "Type": "MongoDB",
+      "ODM": "Mongoose",
+      "Schema_Design": "Document-based with embedded subdocuments"
+    },
+    "Chatbot": {
+      "Platform": "Dialogflow",
+      "Integration": "Dialogflow SDK for Node.js",
+      "Purpose": "Answer product and order queries"
+    },
+    "Development_Tools": {
+      "Code_Editor": "Visual Studio Code",
+      "API_Testing": "Postman",
+      "Version_Control": "Git"
+    }
+  },
+  "Directory_Structure": {
+    "Backend": {
+      "Root": "server/",
+      "Subdirectories": {
+        "config/": "Database connection configuration",
+        "models/": "Mongoose schemas (User, Product, Order)",
+        "routes/": "API endpoints (auth, products, orders)",
+        "controllers/": "Business logic handlers",
+        "middleware/": "Authentication and authorization",
+        "dialogflow/": "Chatbot integration logic"
+      }
+    },
+    "Frontend": {
+      "Root": "client/",
+      "Subdirectories": {
+        "src/components/": "Reusable UI components",
+        "src/pages/": "Main pages (Home, Products, Cart, Profile)",
+        "src/context/": "Context API providers",
+        "src/utils/": "Helper functions",
+        "src/assets/": "Images and static files"
+      }
+    }
+  },
+  "Key_Features": {
+    "Customer_Features": [
+      "Browse and search plants/accessories",
+      "View detailed product descriptions",
+      "Compare prices",
+      "Add products to cart",
+      "Rate and review products",
+      "Add to favorites/wishlist",
+      "View purchase history",
+      "Manage profile and avatar",
+      "Interact with chatbot for queries",
+      "View order confirmation report"
+    ],
+    "Admin_Features": [
+      "Add new products",
+      "Edit existing products",
+      "Delete products",
+      "Moderate user comments",
+      "View and manage orders"
+    ]
+  },
+  "Database_Schema_Design": {
+    "User": {
+      "Fields": [
+        "name",
+        "email",
+        "password (hashed)",
+        "role (customer/admin)",
+        "avatar",
+        "favorites[]",
+        "createdAt"
+      ],
+      "Relations": "One-to-Many with Orders"
+    },
+    "Product": {
+      "Fields": [
+        "name",
+        "description",
+        "category",
+        "price",
+        "image",
+        "stock",
+        "ratings[]",
+        "averageRating",
+        "plantingTips[]"
+      ],
+      "Subdocuments": [
+        "reviews: {userId, rating, comment, createdAt}"
+      ]
+    },
+    "Order": {
+      "Fields": [
+        "userId",
+        "products[]",
+        "totalAmount",
+        "status",
+        "orderDate",
+        "deliveryAddress"
+      ],
+      "Embedded": "Product details within order"
+    }
+  }
+}
